@@ -1,0 +1,334 @@
+<!-- Chosen Palette: Indigo & Light Gray (Professional & Trendy) -->
+<!-- Application Structure Plan: 포트폴리오는 광고주가 원하는 4가지 핵심 질문에 답하도록 설계되었습니다. 1. Why Kdeoktok? (KPI 요약) 2. How Fast? (성장 추이 차트) 3. Who is the Audience? (타겟 분석 차트) 4. What is the Value? (성과 테이블 및 단가). 탭 기반 내비게이션으로 사용자가 데이터를 능동적으로 탐색하도록 유도하며, 핵심 KPI를 상단에 배치하여 신뢰도를 높입니다. -->
+<!-- Visualization & Content Choices: 
+- 폭발적 성장 -> '구독자 수' 및 '월간 시청자 수'를 하나의 라인 차트 (Chart.js)로 시각화하여 짧은 기간 동안의 파급력을 직관적으로 전달.
+- 핵심 타겟 분석 -> '여성 70% 집중도' 및 '18-34세' 연령대를 파이 차트 및 바 차트 (Chart.js)로 나누어 보여줌으로써, K-POP 마케팅에 최적화된 타겟임을 증명.
+- 성과 필모그래피 -> 실제 '1,500만 뷰' 영상 데이터를 포함한 테이블로 채널의 실질적인 바이럴 능력을 구체화.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K덕톡 채널 홍보 포트폴리오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #f8fafc; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 350px; 
+            max-width: 900px; 
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 450px; }
+        }
+        .tab-button.active { border-color: #4f46e5; color: #4f46e5; font-weight: 700; }
+        .kpi-card { background: white; border-radius: 0.75rem; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        .views-num { font-weight: bold; color: #4f46e5; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="container mx-auto p-4 md:p-10 max-w-6xl">
+
+        <header class="text-center mb-8 md:mb-12 border-b pb-4">
+            <h1 class="text-3xl md:text-4xl font-bold text-indigo-700">K덕톡 채널 포트폴리오: <span id="kpi-total-views">7,900만+</span> 뷰의 파급력</h1>
+            <p class="text-lg text-slate-600 mt-2">K-POP 바이럴 콘텐츠 전문 채널, 압도적인 성과 데이터를 확인하세요.</p>
+        </header>
+
+        <section id="kpi-summary" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+            <div class="kpi-card">
+                <p class="text-sm font-medium text-slate-500">총 누적 조회수</p>
+                <p class="text-3xl font-bold text-indigo-600 mt-1" id="kpi-views">7,962만+</p>
+            </div>
+            <div class="kpi-card">
+                <p class="text-sm font-medium text-slate-500">최신 구독자 수</p>
+                <p class="text-3xl font-bold text-indigo-600 mt-1" id="kpi-subscribers">8,525+</p>
+            </div>
+            <div class="kpi-card">
+                <p class="text-sm font-medium text-slate-500">핵심 타겟 집중도</p>
+                <p class="text-3xl font-bold text-indigo-600 mt-1" id="kpi-target">여성 70%</p>
+            </div>
+            <div class="kpi-card">
+                <p class="text-sm font-medium text-slate-500">최대 성과</p>
+                <p class="text-3xl font-bold text-indigo-600 mt-1">1,500만+</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="border-b border-slate-200 mb-8">
+                <nav class="-mb-px flex space-x-6">
+                    <button id="tab-growth" class="tab-button active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300" onclick="switchTab('growth')">채널 성장 분석</button>
+                    <button id="tab-audience" class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300" onclick="switchTab('audience')">핵심 타겟 분석</button>
+                    <button id="tab-filmo" class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300" onclick="switchTab('filmo')">성과 필모그래피</button>
+                </nav>
+            </div>
+
+            <div id="content-growth" class="tab-content">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-xl font-bold mb-1">폭발적인 성장 추이 (2개월 간)</h2>
+                    <p class="text-slate-600 mb-6">오픈 직후부터 구독자 및 월간 시청자가 기하급수적으로 증가하는 바이럴 잠재력을 확인하세요.</p>
+                    <div class="chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                     <div class="mt-6 p-4 bg-indigo-50 rounded-md">
+                        <p class="text-sm text-indigo-800 font-medium">✨ 핵심 인사이트: 채널은 8월 24일 오픈 직후부터 폭발적인 알고리즘 노출을 확보했으며, 구독자와 시청자 수가 동시에 급등하며 콘텐츠의 높은 시장 적합성을 증명합니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-audience" class="tab-content hidden">
+                <div class="bg-white p-6 rounded-lg shadow-sm grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h2 class="text-xl font-bold mb-1">성별 및 연령 집중도</h2>
+                        <p class="text-slate-600 mb-6">K-POP 마케팅에 가장 중요한 만 18-34세 여성에게 47.78%의 비중으로 정교하게 도달합니다.</p>
+                        <div class="chart-container h-80 lg:h-96">
+                            <canvas id="demographicsChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold mb-1">핵심 바이럴 지표</h2>
+                        <p class="text-slate-600 mb-6">시청자가 콘텐츠를 접했을 때 이탈하지 않고 시청하는 비율이 매우 높습니다.</p>
+                        <ul class="space-y-4 pt-4">
+                            <li class="p-3 bg-slate-50 rounded-lg">
+                                <p class="text-sm font-semibold text-indigo-700">노출 클릭률 (CTR): <span class="text-2xl font-bold text-indigo-500 ml-2">7.88%</span></p>
+                                <p class="text-xs text-slate-500 mt-1">업계 평균을 훨씬 상회하는 강력한 클릭 유도율.</p>
+                            </li>
+                            <li class="p-3 bg-slate-50 rounded-lg">
+                                <p class="text-sm font-semibold text-indigo-700">평균 시청 지속 시간: <span class="text-2xl font-bold text-indigo-500 ml-2">31초</span></p>
+                                <p class="text-xs text-slate-500 mt-1">쇼츠 콘텐츠에서 매우 높은 수준의 몰입도 증명.</p>
+                            </li>
+                            <li class="p-3 bg-slate-50 rounded-lg">
+                                <p class="text-sm font-semibold text-indigo-700">여성 시청자 비중: <span class="text-2xl font-bold text-indigo-500 ml-2">70%</span></p>
+                                <p class="text-xs text-slate-500 mt-1">K-POP 음원 및 굿즈 소비층에 압도적으로 도달.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-filmo" class="tab-content hidden">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-xl font-bold mb-4">핵심 성과 필모그래피 & 협업 안내</h2>
+                    
+                    <div class="mb-6">
+                        <h3 class="text-lg font-bold mb-2">A. 최고 성과 영상 Top 3</h3>
+                        <p class="text-sm text-slate-600 mb-3">실제 1,500만 뷰를 기록한 영상 포함, 채널의 바이럴 능력을 증명하는 핵심 콘텐츠 목록입니다.</p>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full text-sm text-left text-slate-500 border">
+                                <thead class="text-xs text-slate-700 uppercase bg-slate-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3">동영상 제목</th>
+                                        <th scope="col" class="px-6 py-3">조회수</th>
+                                        <th scope="col" class="px-6 py-3">평균 조회율 (%)</th>
+                                        <th scope="col" class="px-6 py-3">신규 시청자 (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="filmoTableBody">
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-lg font-bold mb-2 text-indigo-700">B. 단가 및 협상 기준 (VAT 별도)</h3>
+                            <ul class="list-disc list-inside text-slate-600 space-y-2 bg-slate-50 p-4 rounded-lg">
+                                <li>**기본 단가**: 유튜브 쇼츠 1건당 **500,000원**</li>
+                                <li>**협업 이력**: 성공적인 바이럴 캠페인 **10건 이상**</li>
+                                <li>**할인 조건**: 월 5건 이상 정기 계약 시 **별도 할인 적용** 가능</li>
+                                <li>**미러링 단가**: 서브 채널 및 릴스 동시 업로드 시 **별도 협의** 필요</li>
+                            </ul>
+                        </div>
+                         <div>
+                            <h3 class="text-lg font-bold mb-2 text-indigo-700">C. 제작 프로세스</h3>
+                            <div class="flex flex-col space-y-2">
+                                <div class="flex items-center space-x-2"><span class="text-indigo-500 font-bold">1.</span><span class="text-slate-700">기획/소스 검토 및 진행 확정</span></div>
+                                <div class="flex items-center space-x-2"><span class="text-indigo-500 font-bold">2.</span><span class="text-slate-700">전문 편집 및 초안 제작 (1~3일 소요)</span></div>
+                                <div class="flex items-center space-x-2"><span class="text-indigo-500 font-bold">3.</span><span class="text-slate-700">컨펌 및 **최대 2회 수정**</span></div>
+                                <div class="flex items-center space-x-2"><span class="text-indigo-500 font-bold">4.</span><span class="text-slate-700">최종 업로드 및 성과 보고</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        /*
+        =================================================================================
+        데이터 수정 영역: K덕톡 채널 성과 데이터가 업데이트되면 아래 배열의 숫자만 수정하세요.
+        =================================================================================
+        */
+        const CURRENT_SUBSCRIBERS = 8525;
+        const TOTAL_VIEWS_MILLIONS = 79.62;
+        const MAX_VIEWS = 15000000;
+        
+        // 1. 채널 성장 차트 데이터 (시간순)
+        const growthData = {
+            labels: ["8/24", "9/7", "9/21", "10/5", "10/14", "현재"],
+            subscribers: [5, 821, 1969, 3060, 4047, CURRENT_SUBSCRIBERS], // 구독자 수 (최종 값은 CURRENT_SUBSCRIBERS와 일치)
+            monthlyViewers: [978, 2472320, 4172440, 5200000, 6000000, 7500000] // 월간 시청자 수 (Viral)
+        };
+
+        // 2. 시청자 성별/연령 차트 데이터 (만 18-34세 여성 강조)
+        const demographicsData = {
+            labels: ['여성 (18-34세)', '여성 (기타)', '남성 (18-34세)', '남성 (기타)'],
+            data: [47.78, 22.45, 16.92, 12.85], 
+            colors: ['#4f46e5', '#818cf8', '#a78bfa', '#c4b5fd']
+        };
+
+        // 3. 필모그래피 테이블 데이터
+        const filmoTableData = [
+            { title: "신인의 자연스러운 무대실수 대처능력ㅋㅋㅋ #cortis", views: 15008139, rate: 114.87, new: 70 },
+            { title: "에스파 'Rich man' 원곡과 비교하기 #aespa", views: 3892104, rate: 104.36, new: 87 },
+            { title: "남녀 혼성그룹만 줄 수 있는 느낌 🎵올데이프로젝트 - Famous", views: 2537105, rate: 66.68, new: 80 }
+        ];
+
+        /*
+        =================================================================================
+        UI/UX 및 렌더링 함수 영역 (이 아래는 수정하지 마세요)
+        =================================================================================
+        */
+        
+        let growthChart, demographicsChart;
+
+        function initializeKPIs() {
+            document.getElementById('kpi-views').textContent = TOTAL_VIEWS_MILLIONS.toLocaleString() + '만+';
+            document.getElementById('kpi-subscribers').textContent = CURRENT_SUBSCRIBERS.toLocaleString() + '+';
+            document.getElementById('kpi-total-views').textContent = TOTAL_VIEWS_MILLIONS.toLocaleString() + '만+';
+        }
+
+        function formatAudience(value) {
+             if (value >= 1000000) return (value / 1000000).toFixed(1) + 'M';
+             if (value >= 1000) return (value / 1000).toFixed(0) + 'K';
+             return value;
+        }
+
+        function renderGrowthChart() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            if (growthChart) { growthChart.destroy(); }
+            growthChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: growthData.labels,
+                    datasets: [{
+                        label: '구독자 수',
+                        data: growthData.subscribers,
+                        borderColor: '#4f46e5', 
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        yAxisID: 'y1',
+                        fill: false,
+                        tension: 0.3
+                    },
+                    {
+                        label: '월간 시청자 수 (Viral)',
+                        data: growthData.monthlyViewers,
+                        borderColor: '#10b981', 
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        yAxisID: 'y2',
+                        fill: false,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: { display: true, text: '채널 개설 후 구독자 vs. 시청자 수 급증 분석' }
+                    },
+                    scales: {
+                        y1: {
+                            type: 'linear',
+                            position: 'left',
+                            title: { display: true, text: '구독자 수' },
+                            ticks: { callback: function(value) { return value.toLocaleString() + '명'; } }
+                        },
+                        y2: {
+                            type: 'linear',
+                            position: 'right',
+                            title: { display: true, text: '월간 시청자 수' },
+                            grid: { drawOnChartArea: false },
+                            ticks: { callback: formatAudience }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function renderDemographicsChart() {
+            const ctx = document.getElementById('demographicsChart').getContext('2d');
+            if (demographicsChart) { demographicsChart.destroy(); }
+            demographicsChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: demographicsData.labels,
+                    datasets: [{
+                        data: demographicsData.data,
+                        backgroundColor: demographicsData.colors,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: { display: true, text: '시청자 연령 및 성별 비중' },
+                        tooltip: {
+                           callbacks: {
+                               label: function(context) {
+                                   return `${context.label}: ${context.raw.toFixed(2)}%`;
+                               }
+                           }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function renderFilmoTable() {
+            const tbody = document.getElementById('filmoTableBody');
+            const html = filmoTableData.map(item => `
+                <tr class="bg-white border-b hover:bg-slate-50">
+                    <td class="px-6 py-4 font-medium text-slate-900">${item.title}</td>
+                    <td class="px-6 py-4 font-bold text-indigo-600">${item.views.toLocaleString()}회</td>
+                    <td class="px-6 py-4">${item.rate.toFixed(2)}%</td>
+                    <td class="px-6 py-4">${item.new}%</td>
+                </tr>
+            `).join('');
+            tbody.innerHTML = html;
+        }
+
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.querySelectorAll('.tab-button').forEach(button => button.classList.remove('active'));
+
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+
+            if (tabId === 'growth') {
+                renderGrowthChart();
+            } else if (tabId === 'audience') {
+                setTimeout(() => renderDemographicsChart(), 0);
+            }
+        }
+        
+        window.onload = function() {
+            initializeKPIs();
+            renderFilmoTable();
+            renderGrowthChart();
+        };
+    </script>
+</body>
+</html>
